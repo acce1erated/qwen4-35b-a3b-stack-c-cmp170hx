@@ -24,7 +24,7 @@ passes per figure. Tokens per second received by the client, whole turn.
   more often. When the model stops on its own, the same stack measured 362-377 tokens per second
   (reasoning-heavy requests 311-336, tool-call requests 553-599).
 - Single turns range widely (356-584 in one later pass) with how many drafted tokens are accepted.
-- The benchmark harness is not part of this repository.
+- The scripts and frozen tasks that produced these figures are in `bench/` (`bench/README.md`).
 
 ## What Stack C is
 

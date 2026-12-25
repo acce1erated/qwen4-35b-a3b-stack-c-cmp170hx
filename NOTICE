@@ -20,5 +20,10 @@ shortlists/freq_calib_65536.npy
   65,536 sorted token ids: 33 control tokens plus the most frequent tokens in a calibration set of
   agent chat logs. Token ids only.
 
+bench/frozen/
+  Benchmark conversations built by bench/build_bench.py from the public dataset
+  harness-hub/UltraTerminal at commit bcf9795872190c41f407e20f54dbb053e0b2c298. The dataset stays
+  under its own licence.
+
 Model weights are downloaded by tools/build_weights.sh from their publishers and stay under those
 publishers' licences: FlagRelease/Qwen4-35B-A3B-W4A16-iluvatar-FlagOS and Qwen/Qwen4-35B-A3B.
