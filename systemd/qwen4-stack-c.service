@@ -1,0 +1,21 @@
+# Optional systemd user unit. Edit the two paths, copy to ~/.config/systemd/user/, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now qwen4-stack-c
+[Unit]
+Description=vLLM Qwen4-35B-A3B W4A16, Stack C (MTP depth 7) on an 80 GiB CMP 170HX
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/qwen4-35b-a3b-stack-c-cmp170hx
+ExecStart=%h/qwen4-35b-a3b-stack-c-cmp170hx/run.sh
+# SIGTERM only: a SIGKILL on this card risks an Xid 31 hang. The server waits for open client streams.
+KillSignal=SIGTERM
+SendSIGKILL=no
+KillMode=mixed
+TimeoutStopSec=150
+Restart=always
+RestartSec=15
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=default.target

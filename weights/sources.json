@@ -1,0 +1,55 @@
+{
+ "base": {
+  "repo": "FlagRelease/Qwen4-35B-A3B-W4A16-iluvatar-FlagOS",
+  "revision": "b9aa024eb7f6da8c1d5ec7cf1ad71b071d7eab81"
+ },
+ "note": "weights and quantization from the base repo; tokenizer/processor code from the official repo; MTP draft head replaced with the official 2026-12-07 weights",
+ "overlays": {
+  "encoding_qwen4.py": {
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "revision": "849378c8db0d4537b7c6731738147378729d8920"
+  },
+  "tokenization_qwen4.py": {
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "revision": "849378c8db0d4537b7c6731738147378729d8920"
+  },
+  "README-tokenizer.md": {
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "revision": "849378c8db0d4537b7c6731738147378729d8920"
+  },
+  "tokenizer-compat/chat_template.jinja": {
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "revision": "849378c8db0d4537b7c6731738147378729d8920"
+  },
+  "tokenizer-compat/tokenizer.json": {
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "revision": "849378c8db0d4537b7c6731738147378729d8920"
+  },
+  "tokenizer-compat/tokenizer_config.json": {
+   "repo": "Qwen/Qwen4-35B-A3B",
+   "revision": "849378c8db0d4537b7c6731738147378729d8920"
+  }
+ },
+ "local_patches": {
+  "config.json": {
+   "base_sha256": "9aa848f7fa2688a27317ef5eeb36f46ddfac563bb59b68e0131d77fd92ddaef4",
+   "sha256": "02869df5dff477bf9a95503fe01135bca26b6ff0423587705ecaf116610165db",
+   "reason": "quantization_config.ignore += 're:^mtp\\\\.': the MTP experts are BF16 in this checkpoint, but the targets regex also matched vLLM's name for them (mtp.layers.40.mlp.experts), so vLLM built that layer as quantized and failed with 'no parameter w2_weight' (2026-12-03). Weights are untouched."
+  },
+  "model-00031-of-00033.safetensors": {
+   "base_sha256": "12a12f82a5b0111718f82a8742dfdd88b93b82ced426b1fd747e80305698be37",
+   "sha256": "e72fd78cd9a1c23b49a674c2c62ce048f12b3bb4cdab352f95a30969eb57773b",
+   "reason": "the mtp.* tensors in this shard (BF16, byte-identical to Qwen/Qwen4-35B-A3B@849378c8 in the base repo) were overwritten in place with the same-named tensors from Qwen/Qwen4-35B-A3B@c93e56b88723044caa5fb44d752795e41f7a0cc8 ('Update MTP weights (1207)'); header, offsets and every non-mtp tensor are unchanged (2026-12-08)"
+  },
+  "model-00032-of-00033.safetensors": {
+   "base_sha256": "1a535dad19f074d66915ba9e85c607d0fc73f1963e11bda404a3ab95cf2c78aa",
+   "sha256": "a09f2be3acf39e0f5fe81077bb5d5fe6cb596e9b2160eed7e67fdc08e6abb6d0",
+   "reason": "the mtp.* tensors in this shard (BF16, byte-identical to Qwen/Qwen4-35B-A3B@849378c8 in the base repo) were overwritten in place with the same-named tensors from Qwen/Qwen4-35B-A3B@c93e56b88723044caa5fb44d752795e41f7a0cc8 ('Update MTP weights (1207)'); header, offsets and every non-mtp tensor are unchanged (2026-12-08)"
+  },
+  "model-00033-of-00033.safetensors": {
+   "base_sha256": "7b27527a1f04ce3715c94f1aa7bdb985565675e6f8f6dee4c9ecd7024e70c93d",
+   "sha256": "d70676ab7347288beae1869c052b90d1c14e067457af79f48123254be7f68709",
+   "reason": "the mtp.* tensors in this shard (BF16, byte-identical to Qwen/Qwen4-35B-A3B@849378c8 in the base repo) were overwritten in place with the same-named tensors from Qwen/Qwen4-35B-A3B@c93e56b88723044caa5fb44d752795e41f7a0cc8 ('Update MTP weights (1207)'); header, offsets and every non-mtp tensor are unchanged (2026-12-08)"
+  }
+ }
+}

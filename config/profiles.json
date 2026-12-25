@@ -1,0 +1,27 @@
+{
+  "_comment": "Qwen's recommended sampling parameters (model card, Best Practices 1). runtime/profiles_middleware.py applies a profile to chat requests that name it: the served name alone is the thinking profile, '<name>-nonthinking' or '<name>/nonthinking' the non-thinking one. Only sampling fields the request leaves out are filled in; reasoning_effort is set unless the request carries one. 'sampling' is also what --override-generation-config receives for QWEN4_DEFAULT_PROFILE.",
+  "thinking": {
+    "served_name_suffix": "",
+    "reasoning_effort": "high",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repetition_penalty": 1.0
+    }
+  },
+  "nonthinking": {
+    "served_name_suffix": "-nonthinking",
+    "reasoning_effort": "off",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.80,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5,
+      "repetition_penalty": 1.0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+Qwen4-35B-A3B "Stack C" serving configuration for the 80 GiB CMP 170HX
+
+This repository holds configuration, scripts and modified source files. It holds no model weights.
+
+overlay/vllm/
+  Fifteen files that replace same-named files of vLLM (https://github.com/vllm-project/vllm,
+  Apache-2.0) as built at commit f247de72ba79b767ef778ec3b8ae042f77f56c13 (image
+  vllm/vllm-openai:qwen4). Thirteen come from the SM80 kernel overlay snailbrainx/qwen4-35b-sm80
+  at commit fe4228b; of those, two were edited here (models/qwen4_exp/nvidia/low_latency_gemm.py
+  and hyperconnection.py: 5-row plan-table entries). Two more were changed from the vLLM originals
+  here (model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py: B/A projection on a second CUDA
+  stream and the 128-program state routine; v1/worker/gpu/spec_decode/mtp/speculator.py: the
+  draft-only vocabulary shortlist). Every file carries its SPDX Apache-2.0 header.
+
+weights/config.json
+  config.json of FlagRelease/Qwen4-35B-A3B-W4A16-iluvatar-FlagOS at revision b9aa024e with one
+  entry added to quantization_config.ignore: re:^mtp\.
+
+shortlists/freq_calib_65536.npy
+  65,536 sorted token ids: 33 control tokens plus the most frequent tokens in a calibration set of
+  agent chat logs. Token ids only.
+
+Model weights are downloaded by tools/build_weights.sh from their publishers and stay under those
+publishers' licences: FlagRelease/Qwen4-35B-A3B-W4A16-iluvatar-FlagOS and Qwen/Qwen4-35B-A3B.

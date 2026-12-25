@@ -1,0 +1,7 @@
+weights/*/
+weights/*.official-mtp/
+cache-vllm/
+config/local.env
+__pycache__/
+*.part
+*.swap
